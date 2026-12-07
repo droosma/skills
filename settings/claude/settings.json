@@ -22,10 +22,13 @@
       "Bash(az account set*)"
     ]
   },
+  "env": {
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
+  },
   "model": "opus",
   "statusLine": {
     "type": "command",
-    "command": "bash D:/skills/settings/claude/statusline-command.sh"
+    "command": "bash ~/.claude/statusline-command.sh"
   },
   "effortLevel": "high",
   "autoUpdatesChannel": "latest",
