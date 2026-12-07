@@ -50,7 +50,10 @@ branch_seg=""
 [ -n "$branch" ] && branch_seg="$(bold)$(c 0 220 220)(🌿 ${branch})$(reset)"
 
 # --- context usage bar (20 blocks, green -> yellow -> red gradient) ---
-used_pct=$(get_num "$flat" used_percentage)
+# rate_limits windows also carry "used_percentage"; drop that object first so
+# the context bar reads the context window value.
+ctx_flat=$(printf '%s' "$flat" | sed -E 's/"rate_limits"[[:space:]]*:[[:space:]]*\{([^{}]|\{[^{}]*\})*\}//')
+used_pct=$(get_num "$ctx_flat" used_percentage)
 used_int=$(printf '%.0f' "${used_pct:-0}" 2>/dev/null || echo 0)
 
 total_blocks=20
@@ -121,6 +124,43 @@ if [ -z "$added" ] && [ -z "$removed" ]; then
 fi
 velocity_seg="$(c 0 200 80)+${added}$(reset) $(c 220 40 20)-${removed}$(reset)"
 
+# --- subscription rate limits: "5h 54% ↻1h05m  7d 34% ↻5d8h" ---
+# Claude Code sends rate_limits.{five_hour,seven_day}.{used_percentage (0-100),
+# resets_at (epoch s)} only for Pro/Max subscribers, after the first API
+# response; each window can be absent on its own.
+fmt_left() {
+  local s=$1 d h m
+  [ "$s" -le 0 ] && return
+  d=$(( s / 86400 )); h=$(( s % 86400 / 3600 )); m=$(( s % 3600 / 60 ))
+  if [ "$d" -gt 0 ]; then printf '%dd%dh' "$d" "$h"
+  elif [ "$h" -gt 0 ]; then printf '%dh%02dm' "$h" "$m"
+  else printf '%dm' "$m"
+  fi
+}
+rate_window() {
+  local label=$1 obj pct pct_int at left col out
+  obj=$(get_obj "$flat" "$2")
+  [ -z "$obj" ] && return
+  pct=$(get_num "$obj" used_percentage)
+  [ -z "$pct" ] && return
+  pct_int=$(printf '%.0f' "$pct" 2>/dev/null || echo 0)
+  if [ "$pct_int" -lt 50 ]; then col="$(c 0 200 80)"
+  elif [ "$pct_int" -lt 80 ]; then col="$(c 220 200 0)"
+  else col="$(c 255 0 0)"
+  fi
+  out="${DIM}${label}$(reset) ${col}${pct_int}%$(reset)"
+  at=$(get_num "$obj" resets_at)
+  if [ -n "$at" ]; then
+    left=$(fmt_left $(( ${at%.*} - $(date +%s) )))
+    [ -n "$left" ] && out="${out} $(c 120 120 120)↻${left}$(reset)"
+  fi
+  printf '%s' "$out"
+}
+rate_5h=$(rate_window 5h five_hour)
+rate_7d=$(rate_window 7d seven_day)
+rate_seg="$rate_5h"
+[ -n "$rate_7d" ] && rate_seg="${rate_seg:+${rate_seg}  }${rate_7d}"
+
 # --- model (magenta) ---
 model_obj=$(get_obj "$flat" model)
 model=$(get_str "$model_obj" display_name)
@@ -132,6 +172,7 @@ line="$repo_seg"
 [ -n "$branch_seg" ] && line="${line}${SEP}${branch_seg}"
 line="${line}${SEP}${context_seg}"
 [ -n "$cost_seg" ] && line="${line}${SEP}${cost_seg}"
+[ -n "$rate_seg" ] && line="${line}${SEP}${rate_seg}"
 line="${line}${SEP}${velocity_seg}"
 line="${line}${SEP}${model_seg}"
 
