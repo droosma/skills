@@ -25,7 +25,7 @@
   "model": "opus",
   "statusLine": {
     "type": "command",
-    "command": "bash D:/skills/settings/claude/statusline-command.sh"
+    "command": "bash ~/.claude/statusline-command.sh"
   },
   "effortLevel": "high",
   "autoUpdatesChannel": "latest",

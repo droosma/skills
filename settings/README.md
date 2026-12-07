@@ -8,6 +8,7 @@ apply globally, and changes made by the tools land back in this repo as diffs.
 |---|---|---|
 | `claude/settings.json` | `~/.claude/settings.json` | Claude Code user settings: model, permission allow/deny lists |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Claude Code global instructions (loaded every session) |
+| `claude/statusline-command.sh` | `~/.claude/statusline-command.sh` | Claude Code status line script (`settings.json` runs it from this path on every OS) |
 | `copilot/settings.json` | `~/.copilot/settings.json` | Copilot CLI user settings: model, allowed URLs, plugins, status line |
 | `copilot/copilot-instructions.md` | `~/.copilot/copilot-instructions.md` | Copilot CLI user-level custom instructions |
 | `pi/AGENTS.md` | `~/.pi/agent/AGENTS.md` | Pi global instructions (loaded every session) |
