@@ -152,7 +152,7 @@ rate_window() {
   at=$(get_num "$obj" resets_at)
   if [ -n "$at" ]; then
     left=$(fmt_left $(( ${at%.*} - $(date +%s) )))
-    [ -n "$left" ] && out="${out} $(c 120 120 120)↻${left}$(reset)"
+    [ -n "$left" ] && out="${out} $(c 120 120 120)↻ ${left}$(reset)"
   fi
   printf '%s' "$out"
 }
