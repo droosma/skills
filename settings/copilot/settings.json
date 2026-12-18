@@ -1,5 +1,4 @@
 {
-  "disabledSkills": [],
   "allowedUrls": [
     "https://dev.azure.com",
     "https://en.wikipedia.org",
@@ -11,27 +10,45 @@
     "https://azure.microsoft.com",
     "https://api.nuget.org",
     "https://graph.microsoft.com",
-    "https://api.github.com"
+    "https://api.github.com",
+    "https://developer.exquise.nl"
   ],
+  "disabledSkills": [],
   "enabledPlugins": {
-    "dotnet@dotnet-agent-skills": true,
     "dotnet-msbuild@dotnet-agent-skills": true,
+    "dotnet-test@dotnet-agent-skills": true,
     "dotnet-upgrade@dotnet-agent-skills": true,
-    "dotnet-test@dotnet-agent-skills": true
+    "dotnet@dotnet-agent-skills": true,
+    "ponytail@ponytail": true
   },
-  "showReasoning": true,
+  "experimental": true,
   "extraKnownMarketplaces": {
     "dotnet-agent-skills": {
       "source": {
         "source": "github",
         "repo": "dotnet/skills"
       }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
     }
   },
-  "experimental": true,
-  "model": "gpt-5.6-sol",
+  "hooks": {
+    "SessionStart": [
+      {
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\DuncanRoosma\\.copilot\\hooks\\herdr-agent-state.ps1\"",
+        "timeoutSec": 10,
+        "type": "command"
+      }
+    ]
+  },
+  "model": "claude-opus-5.5",
+  "showReasoning": true,
   "statusLine": {
-    "type": "command",
-    "command": "C:\\PROGRA~1\\Git\\bin\\bash.exe D:/skills/settings/copilot/statusline-command.sh"
+    "command": "C:\\PROGRA~1\\Git\\bin\\bash.exe D:/skills/settings/copilot/statusline-command.sh",
+    "type": "command"
   }
 }

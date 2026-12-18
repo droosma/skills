@@ -10,31 +10,88 @@
       "Bash(git show:*)",
       "Bash(git branch --show-current)"
     ],
-    "deny": [
+    "ask": [
       "Bash(az * create*)",
       "Bash(az * delete*)",
+      "Bash(az deployment *)",
       "Bash(az * update*)",
       "Bash(az * set*)",
       "Bash(az * add*)",
       "Bash(az * remove*)",
       "Bash(az * purge*)",
-      "Bash(az deployment *)",
       "Bash(az account set*)"
     ]
   },
   "model": "opus",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v powershell >/dev/null || exit 0; powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\DuncanRoosma\\.claude\\hooks\\herdr-agent-state.ps1\" session",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
-    "command": "bash D:/skills/settings/claude/statusline-command.sh"
+    "command": "bash ~/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    }
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Not queryable here (no remotes configured in this repo) — assume private unless later shown otherwise",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Not queryable here (no remotes, default branch unset)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) — note this repo currently has no remotes configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar — paths of note seen in repo scan include GenAI/*/.env, schedule/.env, transcription/.env, youtube/client_secret.json, agenda-sync*/scripts/set-github-google-secrets.ps1, and IaC files under agenda-sync*/infra and GenAI/generative-ai-poc/IaC",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment — note k8s namespace `fr-dev` seen in usage is not a prod namespace",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment — note agenda-sync*/infra and GenAI/generative-ai-poc/IaC directories contain Terraform state/config but no prod-tagged resources were corroborated",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: D:\\vibecode (no git remotes configured; working directory only)",
+      "**Org-specific CLis**: None configured — usage shows az, dotnet, gh, docker, terraform, npm/npx as common tools but none indicate an org-specific internal CLI"
+    ]
   }
 }

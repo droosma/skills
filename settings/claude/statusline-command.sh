@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code status line: repo | branch | context bar | cost | velocity | model
+# Claude Code status line: repo | branch | context bar | rate limits | velocity | model
 # Full truecolor (24-bit) RGB color-coding.
 #
 # Deliberately does NOT use `jq`: it is not guaranteed to be on PATH inside
@@ -95,18 +95,43 @@ else
 fi
 context_seg="${bar} ${emoji} ${pct_color}${used_int}%$(reset)"
 
-# --- session cost (yellow) ---
-# Only shown if this Claude Code build actually sends a "cost" object; no
-# fabricated fallback since there is no verified pricing source to derive it.
-cost_obj=$(get_obj "$flat" cost)
-cost=$(get_num "$cost_obj" total_cost_usd)
-cost_seg=""
-if [ -n "$cost" ]; then
-  cost_fmt=$(printf '%.2f' "$cost" 2>/dev/null || echo "$cost")
-  cost_seg="$(c 220 200 0)\$${cost_fmt}$(reset)"
-fi
+# --- rate limits (5-hour and 7-day windows: used % and time to reset) ---
+# Present only for claude.ai subscribers, after the first API response.
+# Each window may be absent independently. resets_at is Unix epoch seconds.
+pct_col() {
+  if [ "$1" -lt 50 ]; then c 0 200 80
+  elif [ "$1" -lt 80 ]; then c 220 200 0
+  elif [ "$1" -lt 95 ]; then c 255 100 0
+  else c 255 0 0
+  fi
+}
+fmt_left() {
+  local s=$1
+  [ "$s" -lt 0 ] && s=0
+  local d=$((s / 86400)) h=$((s % 86400 / 3600)) m=$((s % 3600 / 60))
+  if [ "$d" -gt 0 ]; then printf '%dd%dh' "$d" "$h"
+  elif [ "$h" -gt 0 ]; then printf '%dh%02dm' "$h" "$m"
+  else printf '%dm' "$m"
+  fi
+}
+now=$(date +%s)
+rate_seg=""
+for win in five_hour:5h seven_day:7d; do
+  key=${win%%:*}
+  label=${win##*:}
+  obj=$(get_obj "$flat" "$key")
+  [ -z "$obj" ] && continue
+  p=$(get_num "$obj" used_percentage)
+  r=$(get_num "$obj" resets_at)
+  [ -z "$p" ] && continue
+  p_int=$(printf '%.0f' "$p" 2>/dev/null || echo 0)
+  part="$(c 150 150 150)${label}$(reset) $(pct_col "$p_int")${p_int}%$(reset)"
+  [ -n "$r" ] && part="${part} ${DIM}↻$(reset)$(c 150 150 150)$(fmt_left $(( ${r%.*} - now )))$(reset)"
+  rate_seg="${rate_seg:+${rate_seg}  }${part}"
+done
 
 # --- code velocity (+lines green, -lines red) ---
+cost_obj=$(get_obj "$flat" cost)
 added=$(get_num "$cost_obj" total_lines_added)
 removed=$(get_num "$cost_obj" total_lines_removed)
 if [ -z "$added" ] && [ -z "$removed" ]; then
@@ -131,7 +156,7 @@ model_seg="$(c 200 0 200)🤖 ${model}$(reset)"
 line="$repo_seg"
 [ -n "$branch_seg" ] && line="${line}${SEP}${branch_seg}"
 line="${line}${SEP}${context_seg}"
-[ -n "$cost_seg" ] && line="${line}${SEP}${cost_seg}"
+[ -n "$rate_seg" ] && line="${line}${SEP}${rate_seg}"
 line="${line}${SEP}${velocity_seg}"
 line="${line}${SEP}${model_seg}"
 

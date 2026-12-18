@@ -67,6 +67,7 @@ dir in the way is skipped (merge it into the repo first).
 | `scope-check` | One-round scope/format/mode alignment before expensive work |
 | `simplify` | Simplify changed code without changing behavior; portable fallback for `pi-simplify` |
 | `tweakers-thread-scraper` | Archive a Tweakers forum thread to JSON/SQLite |
+| `unifi-readonly` | Read the UniFi network setup through the local API with a View Only account; GET only, secrets redacted |
 | `vtt-cleanup` | Strip Teams VTT transcripts down to speaker + text |
 | `write-for-audience` | Calibrate docs to their target audience (non-technical / technical-adjacent / highly technical) with evidence-based readability rules and ASD-STE100 controlled English (strict mode for prompts and other agent-parsed text) |
 

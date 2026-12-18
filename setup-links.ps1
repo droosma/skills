@@ -284,6 +284,7 @@ if ('Claude Code' -in $selectedTools) {
     $settingsLinks += @{ Link = Join-Path $env:USERPROFILE '.claude\settings.json'; Target = Join-Path $SettingsDir 'claude\settings.json' }
     $settingsLinks += @{ Link = Join-Path $env:USERPROFILE '.claude\CLAUDE.md';     Target = Join-Path $SettingsDir 'claude\CLAUDE.md' }
     $settingsLinks += @{ Link = Join-Path $env:USERPROFILE '.claude\shared';        Target = Join-Path $SettingsDir 'shared' }
+    $settingsLinks += @{ Link = Join-Path $env:USERPROFILE '.claude\statusline-command.sh'; Target = Join-Path $SettingsDir 'claude\statusline-command.sh' }
 }
 if ('Copilot CLI' -in $selectedTools) {
     $settingsLinks += @{ Link = Join-Path $env:USERPROFILE '.copilot\settings.json';               Target = Join-Path $SettingsDir 'copilot\settings.json' }

@@ -288,6 +288,7 @@ if tool_selected "Claude Code"; then
     [[ -f "$SETTINGS_DIR/claude/settings.json" ]] && link_repo "$HOME/.claude/settings.json" "$SETTINGS_DIR/claude/settings.json" "~/.claude/settings.json" 1
     [[ -f "$SETTINGS_DIR/claude/CLAUDE.md" ]]     && link_repo "$HOME/.claude/CLAUDE.md"     "$SETTINGS_DIR/claude/CLAUDE.md"     "~/.claude/CLAUDE.md" 1
     [[ -d "$SETTINGS_DIR/shared" ]]               && link_repo "$HOME/.claude/shared"        "$SETTINGS_DIR/shared"               "~/.claude/shared" 1
+    [[ -f "$SETTINGS_DIR/claude/statusline-command.sh" ]] && link_repo "$HOME/.claude/statusline-command.sh" "$SETTINGS_DIR/claude/statusline-command.sh" "~/.claude/statusline-command.sh" 1
 fi
 if tool_selected "Copilot CLI"; then
     [[ -f "$SETTINGS_DIR/copilot/settings.json" ]]         && link_repo "$HOME/.copilot/settings.json"         "$SETTINGS_DIR/copilot/settings.json"         "~/.copilot/settings.json" 1
