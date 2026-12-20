@@ -19,7 +19,6 @@
     "dotnet-upgrade@dotnet-agent-skills": true,
     "dotnet-test@dotnet-agent-skills": true
   },
-  "showReasoning": true,
   "extraKnownMarketplaces": {
     "dotnet-agent-skills": {
       "source": {
